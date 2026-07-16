@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { toast } from "react-toastify";
 import api from "../../services/api";
-import AdminLayout from "../../components/AdminLayout";
+
 
 function Profile() {
 
@@ -77,7 +77,7 @@ function Profile() {
 
     return (
 
-        <AdminLayout>
+       
 
             <div className="container">
 
@@ -199,7 +199,7 @@ function Profile() {
 
             </div>
 
-        </AdminLayout>
+        
 
     );
 

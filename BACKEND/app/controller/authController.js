@@ -42,29 +42,36 @@ class AuthController {
 
         }
     }
-    async logout(req, res) {
+   async logout(req, res) {
+    try {
 
-        try {
+        const refreshToken = req.cookies?.refreshToken;
 
-            await AuthService.logout(req.cookies.refreshToken);
-
-            res.clearCookie("refreshToken");
-
-            return res.status(200).json({
-                success: true,
-                message: "Logout Successful"
-            });
-
-        } catch (error) {
-
-            return res.status(500).json({
-                success: false,
-                message: error.message
-            });
-
+        if (refreshToken) {
+            await AuthService.logout(refreshToken);
         }
 
+        res.clearCookie("refreshToken", {
+            httpOnly: true,
+            secure: process.env.NODE_ENV === "production",
+            sameSite: "strict",
+            path: "/",
+        });
+
+        return res.status(200).json({
+            success: true,
+            message: "Logout Successful"
+        });
+
+    } catch (error) {
+
+        return res.status(500).json({
+            success: false,
+            message: error.message
+        });
+
     }
+}
     async refreshToken(req, res) {
 
         try {

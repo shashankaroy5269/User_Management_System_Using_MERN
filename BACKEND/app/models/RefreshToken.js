@@ -44,7 +44,6 @@ const refreshTokenSchema = new mongoose.Schema(
   }
 );
 
-// Automatically delete expired refresh tokens
 refreshTokenSchema.index(
   { expiresAt: 1 },
   { expireAfterSeconds: 0 }

@@ -132,7 +132,7 @@ class AdminService {
             throw new Error("User not found");
         }
 
-        // Check duplicate email
+        
         if (data.email && data.email !== user.email) {
 
             const emailExists = await User.findOne({

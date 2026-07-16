@@ -6,15 +6,29 @@ import {
     FaUserCircle,
     FaSignOutAlt,
 } from "react-icons/fa";
+import api from "../services/api"; 
 
 function Sidebar() {
 
     const location = useLocation();
 
-    const logout = () => {
+    const logout = async () => {
 
-        localStorage.clear();
-        window.location.href = "/login";
+        try {
+
+            await api.post("/auth/logout");
+
+        } catch (error) {
+
+            console.log(error);
+
+        } finally {
+
+            localStorage.removeItem("accessToken");
+            localStorage.removeItem("user");
+            window.location.href = "/login";
+
+        }
 
     };
 

@@ -17,7 +17,7 @@ function AppRoutes() {
 
             <Routes>
 
-                 {/* Public Routes  */}
+                
 
                 <Route path="/" element={<Login />} />
 
@@ -32,7 +32,7 @@ function AppRoutes() {
                     }
                 />
 
-                {/* Admin Routes */}
+                
 
                 <Route
                     path="/admin/dashboard"
@@ -70,7 +70,7 @@ function AppRoutes() {
                     }
                 />
 
-                {/* User Routes */}
+                
 
                 <Route
                     path="/user/dashboard"

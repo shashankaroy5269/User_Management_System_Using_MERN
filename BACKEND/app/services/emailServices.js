@@ -1,7 +1,7 @@
 const transporter = require("../config/mailer");
 
 
-  // Send account credentials to newly created user
+ 
 
 console.log("CLIENT_URL=", process.env.CLIENT_URL)
 const sendCredentialsEmail = async ({

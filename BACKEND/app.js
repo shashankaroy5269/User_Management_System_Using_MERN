@@ -19,8 +19,6 @@ app.use(cookieParser());
 
 
 // Routes
-
-
 const authRoutes = require("./app/routes/authRoutes");
 const adminRoutes = require("./app/routes/adminRoutes");
 const userRoutes = require("./app/routes/userRoutes");
